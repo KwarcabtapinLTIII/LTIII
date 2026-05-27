@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Laporan Hasil LT III Kwarcab Tapin</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+/* BACKGROUND */
+
+body{
+  background:linear-gradient(135deg,#1c1c1c,#4b4b4b,#d4af37);
+  min-height:100vh;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ORNAMEN BATIK SELUIT */
+
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+
+  background-image:
+
+  radial-gradient(circle at 25% 25%,
+  rgba(255,215,0,0.08) 2px,
+  transparent 3px),
+
+  radial-gradient(circle at 75% 75%,
+  rgba(255,255,255,0.05) 2px,
+  transparent 3px),
+
+  linear-gradient(
+    45deg,
+    transparent 40%,
+    rgba(212,175,55,0.08) 50%,
+    transparent 60%
+  ),
+
+  repeating-linear-gradient(
+    -45deg,
+    rgba(255,215,0,0.03),
+    rgba(255,215,0,0.03) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+
+  background-size:
+  120px 120px,
+  150px 150px,
+  200px 200px,
+  80px 80px;
+
+  z-index:-1;
+}
+
+/* ORNAMEN */
+
+.ornamen{
+  position:fixed;
+  width:220px;
+  height:220px;
+  opacity:0.15;
+  z-index:0;
+  pointer-events:none;
+}
+
+.kiri{
+  top:0;
+  left:0;
+  border-top:12px solid #ffd700;
+  border-left:12px solid #ffd700;
+  border-radius:0 0 120px 0;
+}
+
+.kanan{
+  bottom:0;
+  right:0;
+  border-bottom:12px solid #ffd700;
+  border-right:12px solid #ffd700;
+  border-radius:120px 0 0 0;
+}
+
+/* CONTAINER */
+
+.container{
+  width:95%;
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+
+/* HEADER */
+
+.header{
+  text-align:center;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,215,0,0.12);
+  margin-bottom:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+.header h1{
+  font-size:34px;
+  margin-bottom:10px;
+  color:#ffd700;
+}
+
+.header p{
+  font-size:18px;
+  color:#f5f5f5;
+}
+
+/* BOX */
+
+.box{
+  background:rgba(40,40,40,0.7);
+  padding:25px;
+  border-radius:20px;
+  margin-bottom:20px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+h2{
+  margin-bottom:20px;
+  color:#ffd700;
+}
+
+/* INPUT */
+
+input,
+select{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  font-size:16px;
+}
+
+/* BUTTON */
+
+button{
+  border:none;
+  padding:10px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-right:5px;
+  margin-top:5px;
+}
+
+.btn-tambah{
+  background:#d4af37;
+  color:black;
+}
+
+.btn-edit{
+  background:#0dcaf0;
+  color:white;
+}
+
+.btn-hapus{
+  background:#dc3545;
+  color:white;
+}
+
+.btn-login{
+  background:#ffd700;
+  color:black;
+}
+
+/* TABLE */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  color:black;
+  border-radius:15px;
+  overflow:hidden;
+  margin-top:20px;
+}
+
+th{
+  background:#2c2c2c;
+  color:#ffd700;
+  padding:12px;
+}
+
+td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+  background:#ececec;
+}
+
+/* BADGE */
+
+.badge{
+  padding:6px 12px;
+  border-radius:20px;
+  font-weight:bold;
+  color:white;
+}
+
+.juara1{
+  background:gold;
+  color:black;
+}
+
+.juara2{
+  background:silver;
+  color:black;
+}
+
+.juara3{
+  background:#cd7f32;
+}
+
+.hidden{
+  display:none;
+}
+
+/* FOOTER */
+
+.footer{
+  text-align:center;
+  margin-top:20px;
+  padding:15px;
+  color:#ddd;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  .header h1{
+    font-size:24px;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr{
+    display:block;
+    width:100%;
+  }
+
+  thead{
+    display:none;
+  }
+
+  tr{
+    margin-bottom:15px;
+    background:white;
+    border-radius:15px;
+    padding:15px;
+  }
+
+  td{
+    text-align:left;
+    border:none;
+    padding:8px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="ornamen kiri"></div>
+<div class="ornamen kanan"></div>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h1>🏕️ Laporan Hasil LT III</h1>
+
+<p>Kwartir Cabang Gerakan Pramuka Tapin</p>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="box">
+
+<h2>🔐 Login Admin</h2>
+
+<input type="text"
+id="username"
+placeholder="Username">
+
+<input type="password"
+id="password"
+placeholder="Password">
+
+<button class="btn-login"
+onclick="login()">
+
+Login
+
+</button>
+
+<p id="loginMsg"
+style="margin-top:15px;color:#ffe082;"></p>
+
+</div>
+
+<!-- REKAP -->
+
+<div class="box">
+
+<h2>📊 Rekap Skor Keseluruhan 12 Kwarran</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>No</th>
+<th>Kwarran</th>
+<th>Total Skor</th>
+<th>Predikat</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabelRekap">
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ADMIN -->
+
+<div class="box hidden"
+id="adminPanel">
+
+<h2>📝 Input Data Lomba</h2>
+
+<input type="date"
+id="tanggal">
+
+<input type="text"
+id="cabang"
+placeholder="Cabang Lomba">
+
+<select id="kontingen">
+
+<option value="">-- Pilih Kwarran --</option>
+
+<option>Tapin Utara</option>
+<option>Tapin Tengah</option>
+<option>Tapin Selatan</option>
+<option>Binuang</option>
+<option>Hatungun</option>
+<option>Salam Babaris</option>
+<option>Piani</option>
+<option>Lokpaikat</option>
+<option>Bakarangan</option>
+<option>Candi Laras Utara</option>
+<option>Candi Laras Selatan</option>
+<option>Bungur</option>
+
+</select>
+
+<input type="text"
+id="regu"
+placeholder="Nama Regu">
+
+<input type="number"
+id="skor"
+placeholder="Skor Penilaian">
+
+<button class="btn-tambah"
+onclick="tambahData()">
+
+➕ Tambah Data
+
+</button>
+
+</div>
+
+<!-- HASIL -->
+
+<div class="box">
+
+<h2>🏆 Hasil Keseluruhan</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>No</th>
+<th>Cabang</th>
+<th>Kwarran</th>
+<th>Regu</th>
+<th>Skor</th>
+<th>Predikat</th>
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabelHasil">
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="footer">
+
+© 2026 Kwartir Cabang Gerakan Pramuka Tapin
+
+</div>
+
+</div>
+
+<script>
+
+// DATABASE
+let dataLomba = [
+
+{
+tanggal:"2026-05-20",
+cabang:"Pionering",
+kontingen:"Tapin Utara",
+regu:"Regu Elang",
+skor:95
+},
+
+{
+tanggal:"2026-05-20",
+cabang:"Semaphore",
+kontingen:"Bungur",
+regu:"Regu Rajawali",
+skor:90
+},
+
+{
+tanggal:"2026-05-21",
+cabang:"LKBB",
+kontingen:"Salam Babaris",
+regu:"Regu Harimau",
+skor:88
+}
+
+];
+
+let editIndex = -1;
+let isLogin = false;
+
+// LOGIN
+function login(){
+
+let user =
+document.getElementById("username").value;
+
+let pass =
+document.getElementById("password").value;
+
+if(user === "kwarcabtapin" &&
+pass === "tapinmaju69"){
+
+isLogin = true;
+
+document.getElementById("adminPanel")
+.classList.remove("hidden");
+
+document.getElementById("loginMsg")
+.innerHTML = "✅ Login berhasil";
+
+tampilkanData();
+tampilkanRekap();
+
+}else{
+
+document.getElementById("loginMsg")
+.innerHTML = "❌ Username atau password salah";
+
+}
+
+}
+
+// TAMBAH DATA
+function tambahData(){
+
+let tanggal =
+document.getElementById("tanggal").value;
+
+let cabang =
+document.getElementById("cabang").value;
+
+let kontingen =
+document.getElementById("kontingen").value;
+
+let regu =
+document.getElementById("regu").value;
+
+let skor =
+parseInt(document.getElementById("skor").value);
+
+if(tanggal==="" ||
+cabang==="" ||
+kontingen==="" ||
+regu==="" ||
+isNaN(skor)){
+
+alert("Lengkapi data!");
+return;
+
+}
+
+if(editIndex === -1){
+
+dataLomba.push({
+
+tanggal:tanggal,
+cabang:cabang,
+kontingen:kontingen,
+regu:regu,
+skor:skor
+
+});
+
+}else{
+
+dataLomba[editIndex] = {
+
+tanggal:tanggal,
+cabang:cabang,
+kontingen:kontingen,
+regu:regu,
+skor:skor
+
+};
+
+editIndex = -1;
+
+}
+
+tampilkanData();
+tampilkanRekap();
+kosongkanForm();
+
+}
+
+// REKAP
+function tampilkanRekap(){
+
+let tabel =
+document.getElementById("tabelRekap");
+
+tabel.innerHTML = "";
+
+let totalSkor = {};
+
+dataLomba.forEach(item=>{
+
+if(!totalSkor[item.kontingen]){
+
+totalSkor[item.kontingen] = 0;
+
+}
+
+totalSkor[item.kontingen] += item.skor;
+
+});
+
+let hasil = [];
+
+for(let kontingen in totalSkor){
+
+hasil.push({
+
+kwarran:kontingen,
+skor:totalSkor[kontingen]
+
+});
+
+}
+
+hasil.sort((a,b)=> b.skor - a.skor);
+
+hasil.forEach((item,index)=>{
+
+let badge = "";
+
+if(index === 0){
+
+badge =
+'<span class="badge juara1">Berprestasi Tinggi</span>';
+
+}else if(index === 1){
+
+badge =
+'<span class="badge juara2">Berprestasi Cukup</span>';
+
+}else{
+
+badge =
+'<span class="badge juara3">Berprestasi Baik</span>';
+
+}
+
+tabel.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+<td>${item.kwarran}</td>
+<td>${item.skor}</td>
+<td>${badge}</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+// HASIL
+function tampilkanData(){
+
+let tbody =
+document.getElementById("tabelHasil");
+
+tbody.innerHTML = "";
+
+let grupTanggal = {};
+
+dataLomba.forEach(item=>{
+
+if(!grupTanggal[item.tanggal]){
+
+grupTanggal[item.tanggal] = [];
+
+}
+
+grupTanggal[item.tanggal].push(item);
+
+});
+
+let nomor = 1;
+
+for(let tanggal in grupTanggal){
+
+tbody.innerHTML += `
+
+<tr>
+
+<td colspan="7"
+style="
+background:#222;
+color:#ffd700;
+font-size:20px;
+font-weight:bold;
+text-align:left;
+padding:15px;">
+
+📅 ${tanggal}
+
+</td>
+
+</tr>
+
+`;
+
+grupTanggal[tanggal]
+.sort((a,b)=> b.skor - a.skor);
+
+grupTanggal[tanggal]
+.forEach((item,index)=>{
+
+let badge = "";
+
+if(index === 0){
+
+badge =
+'<span class="badge juara1">Berprestasi Tinggi</span>';
+
+}else if(index === 1){
+
+badge =
+'<span class="badge juara2">Berprestasi Cukup</span>';
+
+}else{
+
+badge =
+'<span class="badge juara3">Berprestasi Baik</span>';
+
+}
+
+tbody.innerHTML += `
+
+<tr>
+
+<td>${nomor++}</td>
+<td>${item.cabang}</td>
+<td>${item.kontingen}</td>
+<td>${item.regu}</td>
+<td>${item.skor}</td>
+<td>${badge}</td>
+
+<td>
+
+${isLogin ? `
+
+<button class="btn-edit"
+onclick="editData(${dataLomba.indexOf(item)})">
+
+Edit
+
+</button>
+
+<button class="btn-hapus"
+onclick="hapusData(${dataLomba.indexOf(item)})">
+
+Hapus
+
+</button>
+
+` : '🔒 Admin'}
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+}
+
+// EDIT
+function editData(index){
+
+let item = dataLomba[index];
+
+document.getElementById("tanggal").value =
+item.tanggal;
+
+document.getElementById("cabang").value =
+item.cabang;
+
+document.getElementById("kontingen").value =
+item.kontingen;
+
+document.getElementById("regu").value =
+item.regu;
+
+document.getElementById("skor").value =
+item.skor;
+
+editIndex = index;
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+// HAPUS
+function hapusData(index){
+
+let konfirmasi =
+confirm("Yakin hapus data?");
+
+if(konfirmasi){
+
+dataLomba.splice(index,1);
+
+tampilkanData();
+tampilkanRekap();
+
+}
+
+}
+
+// KOSONGKAN
+function kosongkanForm(){
+
+document.getElementById("tanggal").value = "";
+document.getElementById("cabang").value = "";
+document.getElementById("kontingen").value = "";
+document.getElementById("regu").value = "";
+document.getElementById("skor").value = "";
+
+}
+
+// LOAD
+tampilkanData();
+tampilkanRekap();
+
+</script>
+
+</body>
+</html>
